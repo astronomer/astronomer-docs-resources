@@ -264,13 +264,13 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:airflow.dagrun.duration.success.count{$deployment,$dag_id,dag_id:*}.as_count()",
+                      "query": "sum:airflow.dagrun.duration.success.count{$deployment,$dag_id,dag_id:*}.rollup(sum)",
                       "aggregator": "sum"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q1"
+                      "formula": "q1 * 10"
                     }
                   ],
                   "conditional_formats": [
@@ -305,13 +305,13 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:airflow.dagrun.duration.failed.count{$deployment,$dag_id,dag_id:*}.as_count()",
+                      "query": "sum:airflow.dagrun.duration.failed.count{$deployment,$dag_id,dag_id:*}.rollup(sum)",
                       "aggregator": "sum"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q1"
+                      "formula": "q1 * 10"
                     }
                   ],
                   "conditional_formats": [
@@ -498,21 +498,21 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:airflow.dagrun.duration.success.count{$deployment,$dag_id,dag_id:*}.as_count()"
+                      "query": "sum:airflow.dagrun.duration.success.count{$deployment,$dag_id,dag_id:*}.rollup(sum)"
                     },
                     {
                       "data_source": "metrics",
                       "name": "q2",
-                      "query": "sum:airflow.dagrun.duration.failed.count{$deployment,$dag_id,dag_id:*}.as_count()"
+                      "query": "sum:airflow.dagrun.duration.failed.count{$deployment,$dag_id,dag_id:*}.rollup(sum)"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q1",
+                      "formula": "q1 * 10",
                       "alias": "succeeded"
                     },
                     {
-                      "formula": "q2",
+                      "formula": "q2 * 10",
                       "alias": "failed"
                     }
                   ],
@@ -837,13 +837,13 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:success}.as_count()",
+                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:success}.rollup(sum)",
                       "aggregator": "sum"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q1"
+                      "formula": "q1 * 10"
                     }
                   ],
                   "conditional_formats": [
@@ -878,13 +878,13 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:failed}.as_count()",
+                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:failed}.rollup(sum)",
                       "aggregator": "sum"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q1"
+                      "formula": "q1 * 10"
                     }
                   ],
                   "conditional_formats": [
@@ -1071,30 +1071,30 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:success}.as_count()"
+                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:success}.rollup(sum)"
                     },
                     {
                       "data_source": "metrics",
                       "name": "q2",
-                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:failed}.as_count()"
+                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:failed}.rollup(sum)"
                     },
                     {
                       "data_source": "metrics",
                       "name": "q3",
-                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:up_for_retry}.as_count()"
+                      "query": "sum:airflow.ti.finish{$deployment,$dag_id,state:up_for_retry}.rollup(sum)"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q1",
+                      "formula": "q1 * 10",
                       "alias": "succeeded"
                     },
                     {
-                      "formula": "q2",
+                      "formula": "q2 * 10",
                       "alias": "failed"
                     },
                     {
-                      "formula": "q3",
+                      "formula": "q3 * 10",
                       "alias": "up for retry"
                     }
                   ],
@@ -1224,12 +1224,12 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:airflow.task_instances_without_heartbeats_killed{$deployment}.as_count()"
+                      "query": "sum:airflow.task_instances_without_heartbeats_killed{$deployment}.rollup(sum)"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q1",
+                      "formula": "q1 * 10",
                       "alias": "killed (Airflow 3)"
                     }
                   ],
@@ -1246,12 +1246,12 @@
                     {
                       "data_source": "metrics",
                       "name": "q2",
-                      "query": "sum:airflow.zombies_killed{$deployment}.as_count()"
+                      "query": "sum:airflow.zombies_killed{$deployment}.rollup(sum)"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q2",
+                      "formula": "q2 * 10",
                       "alias": "killed (Airflow 2)"
                     }
                   ],
@@ -2921,12 +2921,12 @@
                     {
                       "data_source": "metrics",
                       "name": "q2",
-                      "query": "sum:airflow.triggers.failed{$deployment}.as_count()"
+                      "query": "sum:airflow.triggers.failed{$deployment}.rollup(sum)"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q2",
+                      "formula": "q2 * 10",
                       "alias": "failed"
                     }
                   ],
@@ -2943,12 +2943,12 @@
                     {
                       "data_source": "metrics",
                       "name": "q3",
-                      "query": "sum:airflow.triggers.succeeded{$deployment}.as_count()"
+                      "query": "sum:airflow.triggers.succeeded{$deployment}.rollup(sum)"
                     }
                   ],
                   "formulas": [
                     {
-                      "formula": "q3",
+                      "formula": "q3 * 10",
                       "alias": "succeeded"
                     }
                   ],
