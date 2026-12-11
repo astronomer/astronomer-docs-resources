@@ -105,7 +105,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment,condition:true,pod:*-scheduler-*}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-scheduler-*}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -152,7 +152,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment,condition:true,pod:*-worker-*}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-worker-*}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -199,7 +199,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND (pod:*-apiserver-* OR pod:*-webserver-*)}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND (pod:*-apiserver-* OR pod:*-webserver-*)}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -1330,7 +1330,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-scheduler-*}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-scheduler-*}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -1811,7 +1811,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND (pod:*-apiserver-* OR pod:*-webserver-*)}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND (pod:*-apiserver-* OR pod:*-webserver-*)}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -2021,7 +2021,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-dag-processor-*}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-dag-processor-*}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -2285,7 +2285,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-worker-*}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-worker-*}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -2727,7 +2727,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-triggerer-*}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-triggerer-*}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
@@ -3093,7 +3093,7 @@
                     {
                       "data_source": "metrics",
                       "name": "q1",
-                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-pgbouncer-*}",
+                      "query": "sum:kube_pod_status_ready{$deployment AND condition:true AND pod:*-pgbouncer-*}.rollup(max)",
                       "aggregator": "last"
                     }
                   ],
