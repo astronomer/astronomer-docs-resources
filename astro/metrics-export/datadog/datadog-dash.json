@@ -130,6 +130,12 @@
               ],
               "autoscale": true,
               "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              },
               "description": "Number of pods of this component that report Ready. Red when none are ready."
             },
             "layout": {
@@ -177,6 +183,12 @@
               ],
               "autoscale": true,
               "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              },
               "description": "Number of pods of this component that report Ready. Red when none are ready."
             },
             "layout": {
@@ -224,6 +236,12 @@
               ],
               "autoscale": true,
               "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              },
               "description": "Number of pods of this component that report Ready. Red when none are ready."
             },
             "layout": {
@@ -1342,7 +1360,13 @@
                 }
               ],
               "autoscale": true,
-              "precision": 0
+              "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              }
             },
             "layout": {
               "x": 0,
@@ -1823,7 +1847,13 @@
                 }
               ],
               "autoscale": true,
-              "precision": 0
+              "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              }
             },
             "layout": {
               "x": 0,
@@ -2033,7 +2063,13 @@
                 }
               ],
               "autoscale": true,
-              "precision": 0
+              "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              }
             },
             "layout": {
               "x": 0,
@@ -2297,7 +2333,13 @@
                 }
               ],
               "autoscale": true,
-              "precision": 0
+              "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              }
             },
             "layout": {
               "x": 0,
@@ -2739,7 +2781,13 @@
                 }
               ],
               "autoscale": true,
-              "precision": 0
+              "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              }
             },
             "layout": {
               "x": 0,
@@ -3105,7 +3153,13 @@
                 }
               ],
               "autoscale": true,
-              "precision": 0
+              "precision": 0,
+              "timeseries_background": {
+                "type": "area",
+                "yaxis": {
+                  "include_zero": true
+                }
+              }
             },
             "layout": {
               "x": 0,
